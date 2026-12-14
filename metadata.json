@@ -1,0 +1,8 @@
+{
+  "name": "Pamonha 85 Rio Verde",
+  "description": "A maior pamonharia do mundo em Rio Verde – GO. A pureza do milho com tempero goiano. Faça seu pedido pelo WhatsApp ou iFood, confira nosso cardápio e venha nos visitar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

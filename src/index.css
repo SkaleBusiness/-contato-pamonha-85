@@ -1,0 +1,415 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-brand: "Pacifico", cursive;
+    --green-abyss: #0a2614;
+    --green-deep: #103d21;
+    --green-brand: #176b35;
+    --green-natural: #389447;
+    --green-luminous: #65b84f;
+    --corn-yellow: #ffd329;
+    --corn-gold: #f5b91e;
+    --corn-soft: #ffeb91;
+    --cream-white: #fff9e9;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--green-abyss);
+    color: var(--cream-white);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: var(--green-abyss);
+  }
+}
+
+/* ============================================================
+   MANDATORY REAL PROGRESSIVE TRANSPARENCY MASK FOR HERO PHOTO
+   Reaches 100% transparency before the lower physical edge,
+   revealing the live animated Aurora Green & Gold backdrop.
+   ============================================================ */
+.hero-photo-side-mask {
+  position: relative;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .hero-photo-side-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.55) 6%,
+      #000 14%,
+      #000 86%,
+      rgba(0, 0, 0, 0.55) 94%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.55) 6%,
+      #000 14%,
+      #000 86%,
+      rgba(0, 0, 0, 0.55) 94%,
+      transparent 100%
+    );
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+
+.hero-photo-mask {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 36%,
+    rgba(0, 0, 0, 0.92) 49%,
+    rgba(0, 0, 0, 0.68) 62%,
+    rgba(0, 0, 0, 0.36) 74%,
+    rgba(0, 0, 0, 0.11) 86%,
+    transparent 95%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 36%,
+    rgba(0, 0, 0, 0.92) 49%,
+    rgba(0, 0, 0, 0.68) 62%,
+    rgba(0, 0, 0, 0.36) 74%,
+    rgba(0, 0, 0, 0.11) 86%,
+    transparent 95%,
+    transparent 100%
+  );
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  will-change: transform;
+}
+
+/* ============================================================
+   CONTINUOUS SHARED AURORA GREEN & GOLD ANIMATIONS
+   GPU compositor-only (transform + opacity)
+   ============================================================ */
+@keyframes auroraDriftA {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 5%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+}
+
+@keyframes auroraDriftB {
+  0% {
+    transform: translate3d(5%, 4%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-7%, -5%, 0) scale(0.96);
+  }
+  100% {
+    transform: translate3d(5%, 4%, 0) scale(1.04);
+  }
+}
+
+@keyframes auroraGoldPulse {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate3d(2%, -3%, 0) scale(1.07);
+  }
+}
+
+@keyframes bokehFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0) scale(1.12);
+    opacity: 0.65;
+  }
+}
+
+@keyframes glassShimmerSweep {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  42% {
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.aurora-layer-a {
+  animation: auroraDriftA 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.aurora-layer-b {
+  animation: auroraDriftB 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.aurora-layer-gold {
+  animation: auroraGoldPulse 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.bokeh-orb {
+  animation: bokehFloat 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.glass-shimmer-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-shimmer-beam {
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 45%,
+    rgba(255, 235, 145, 0.28) 52%,
+    rgba(255, 255, 255, 0.14) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: glassShimmerSweep 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.glass-shimmer-beam-delayed {
+  animation-delay: 2.8s;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 100%
+  );
+}
+
+/* ============================================================
+   3D LIQUID GLASS & CHROMA GLASS SURFACES
+   Includes @supports fallback for Instagram/legacy WebViews
+   ============================================================ */
+.liquid-glass-green {
+  background: linear-gradient(
+    135deg,
+    rgba(36, 128, 66, 0.62) 0%,
+    rgba(23, 107, 53, 0.56) 48%,
+    rgba(16, 61, 33, 0.72) 100%
+  );
+  border: 1px solid rgba(255, 211, 41, 0.38);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  backdrop-filter: blur(26px) saturate(145%);
+  box-shadow:
+    0 18px 40px -14px rgba(5, 24, 12, 0.65),
+    0 6px 16px -6px rgba(255, 211, 41, 0.14),
+    inset 0 1.5px 1px rgba(255, 249, 233, 0.42),
+    inset 0 -1.5px 2px rgba(9, 36, 19, 0.55),
+    inset 0 0 26px rgba(255, 211, 41, 0.1);
+}
+
+.liquid-glass-green:hover {
+  border-color: rgba(255, 211, 41, 0.62);
+  box-shadow:
+    0 22px 44px -14px rgba(5, 24, 12, 0.72),
+    0 8px 22px -6px rgba(255, 211, 41, 0.24),
+    inset 0 1.5px 1.5px rgba(255, 249, 233, 0.52),
+    inset 0 -1.5px 2px rgba(9, 36, 19, 0.55),
+    inset 0 0 32px rgba(255, 211, 41, 0.18);
+}
+
+.liquid-glass-red {
+  background: linear-gradient(
+    135deg,
+    rgba(234, 29, 44, 0.84) 0%,
+    rgba(201, 18, 34, 0.8) 52%,
+    rgba(145, 9, 22, 0.88) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  box-shadow:
+    0 18px 38px -14px rgba(105, 6, 15, 0.68),
+    0 6px 16px -6px rgba(234, 29, 44, 0.28),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+    inset 0 -1.5px 2px rgba(85, 4, 11, 0.55),
+    inset 0 0 22px rgba(255, 255, 255, 0.12);
+}
+
+.liquid-glass-red:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 22px 42px -14px rgba(105, 6, 15, 0.76),
+    0 8px 22px -6px rgba(234, 29, 44, 0.36),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.58),
+    inset 0 -1.5px 2px rgba(85, 4, 11, 0.55),
+    inset 0 0 28px rgba(255, 255, 255, 0.18);
+}
+
+.liquid-glass-gold {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 226, 98, 0.92) 0%,
+    rgba(255, 211, 41, 0.88) 50%,
+    rgba(245, 185, 30, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+  box-shadow:
+    0 18px 38px -14px rgba(96, 67, 4, 0.45),
+    0 6px 18px -6px rgba(255, 211, 41, 0.3),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.78),
+    inset 0 -1.5px 2px rgba(176, 124, 8, 0.45),
+    inset 0 0 20px rgba(255, 255, 255, 0.25);
+}
+
+.liquid-glass-gold:hover {
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 22px 42px -14px rgba(96, 67, 4, 0.52),
+    0 8px 24px -6px rgba(255, 211, 41, 0.42),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.88),
+    inset 0 -1.5px 2px rgba(176, 124, 8, 0.45),
+    inset 0 0 28px rgba(255, 255, 255, 0.35);
+}
+
+.liquid-glass-subtle-green {
+  background: linear-gradient(
+    135deg,
+    rgba(23, 107, 53, 0.38) 0%,
+    rgba(16, 61, 33, 0.56) 100%
+  );
+  border: 1px solid rgba(255, 235, 145, 0.24);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  backdrop-filter: blur(24px) saturate(135%);
+  box-shadow:
+    0 16px 34px -14px rgba(5, 22, 11, 0.58),
+    inset 0 1px 1px rgba(255, 249, 233, 0.28),
+    inset 0 -1px 2px rgba(7, 29, 15, 0.45),
+    inset 0 0 18px rgba(101, 184, 79, 0.08);
+}
+
+.liquid-glass-subtle-green:hover {
+  border-color: rgba(255, 211, 41, 0.46);
+  box-shadow:
+    0 20px 38px -14px rgba(5, 22, 11, 0.65),
+    inset 0 1px 1px rgba(255, 249, 233, 0.38),
+    inset 0 -1px 2px rgba(7, 29, 15, 0.45),
+    inset 0 0 24px rgba(255, 211, 41, 0.12);
+}
+
+.liquid-glass-info {
+  background: linear-gradient(
+    160deg,
+    rgba(21, 86, 44, 0.44) 0%,
+    rgba(13, 49, 26, 0.64) 100%
+  );
+  border: 1px solid rgba(255, 249, 233, 0.16);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  backdrop-filter: blur(24px) saturate(130%);
+  box-shadow:
+    0 18px 36px -16px rgba(4, 18, 9, 0.62),
+    inset 0 1px 1px rgba(255, 249, 233, 0.22),
+    inset 0 -1px 2px rgba(6, 26, 13, 0.45);
+}
+
+.liquid-glass-skale {
+  background: linear-gradient(
+    135deg,
+    rgba(17, 36, 25, 0.78) 0%,
+    rgba(11, 23, 17, 0.88) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  backdrop-filter: blur(24px) saturate(135%);
+  box-shadow:
+    0 18px 36px -14px rgba(3, 12, 7, 0.72),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.liquid-glass-skale:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 22px 40px -14px rgba(3, 12, 7, 0.8),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass-green {
+    background: linear-gradient(135deg, #1b783c 0%, #124826 100%);
+  }
+  .liquid-glass-red {
+    background: linear-gradient(135deg, #ea1d2c 0%, #9b0b16 100%);
+  }
+  .liquid-glass-gold {
+    background: linear-gradient(135deg, #ffe055 0%, #f5b91e 100%);
+  }
+  .liquid-glass-subtle-green {
+    background: linear-gradient(135deg, #186434 0%, #103d21 100%);
+  }
+  .liquid-glass-info {
+    background: linear-gradient(160deg, #15532c 0%, #0e371d 100%);
+  }
+  .liquid-glass-skale {
+    background: linear-gradient(135deg, #13281c 0%, #0b1811 100%);
+  }
+}
+
+/* Respect accessibility preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-layer-a,
+  .aurora-layer-b,
+  .aurora-layer-gold,
+  .bokeh-orb,
+  .glass-shimmer-beam {
+    animation: none !important;
+  }
+}
